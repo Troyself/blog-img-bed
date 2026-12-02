@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="880" height="210" role="img" aria-label="root domain 划分示例">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="210" fill="#fcfcfb"/>
+
+<rect x="16" y="20" width="420" height="140" rx="12" class="box" style="stroke:#2a78d6;stroke-width:2"/>
+<text x="32" y="46" font-weight="700">root domain 0：大小核</text>
+<rect x="32" y="62" width="42" height="30" rx="6" class="x"/>
+<rect x="80" y="62" width="42" height="30" rx="6" class="x"/>
+<rect x="128" y="62" width="42" height="30" rx="6" class="x"/>
+<rect x="176" y="62" width="42" height="30" rx="6" class="x"/><rect x="224" y="62" width="42" height="30" rx="6" class="r"/>
+<rect x="272" y="62" width="42" height="30" rx="6" class="r"/>
+<rect x="320" y="62" width="42" height="30" rx="6" class="r"/>
+<rect x="368" y="62" width="42" height="30" rx="6" class="r"/>
+<text x="32" y="116" font-size="12" class="t2">die 0 的大核 ×4（1024）+ 小核 ×4（341）</text>
+<text x="32" y="136" font-size="12" class="t2">只有 2 种 → PKG 层 ASYM + FULL，大小核机制工作</text>
+<rect x="452" y="20" width="184" height="140" rx="12" class="box" style="stroke:#1baf7a;stroke-width:2"/>
+<text x="466" y="46" font-weight="700">root domain 1</text>
+<rect x="466" y="62" width="156" height="30" rx="4" class="a"/><text x="544" y="82" text-anchor="middle" font-size="12">专用核（如 AI 核）</text>
+<text x="466" y="116" font-size="12" class="t2">单独分区，不参与</text>
+<text x="466" y="136" font-size="12" class="t2">大小核调度</text>
+<rect x="652" y="20" width="212" height="140" rx="12" style="fill:none;stroke:#6250d6;stroke-width:2;stroke-dasharray:7 4"/>
+<text x="668" y="46" font-weight="700">die 1 的中核 ×2</text>
+<rect x="668" y="62" width="70" height="30" rx="4" class="ax"/><rect x="744" y="62" width="70" height="30" rx="4" class="ax"/>
+<text x="668" y="112" font-size="12" class="t2">建议不放进 rd0：</text>
+<text x="668" y="130" font-size="12" class="t2">放进去就变成 3 种</text>
+<text x="668" y="148" font-size="12" class="t2">（见第 4 节例 2）</text>
+<text x="440" y="192" text-anchor="middle" font-size="13" class="t2">小核如果要专门跑实时任务，也可以单独切出去；那 rd0 里只剩大核，就不再是大小核</text>
+
+</svg>
