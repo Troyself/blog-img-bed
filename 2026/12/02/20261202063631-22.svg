@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" role="img" aria-label="util_avg rising and decaying">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="300" fill="#fcfcfb"/>
+
+<rect x="70" y="40" width="498.0" height="210" style="fill:#2a78d6;opacity:.07"/>
+<text x="319.0" y="30" text-anchor="middle" font-size="12" class="t2">always running (big core, max freq)</text>
+<text x="734.0" y="30" text-anchor="middle" font-size="12" class="t2">always sleeping</text>
+<line x1="70" y1="250.0" x2="900" y2="250.0" style="stroke:#e1e0d9;stroke-width:1"/>
+<text x="62" y="254.0" text-anchor="end" font-size="11" class="tm">0</text>
+<line x1="70" y1="197.5" x2="900" y2="197.5" style="stroke:#e1e0d9;stroke-width:1"/>
+<text x="62" y="201.5" text-anchor="end" font-size="11" class="tm">256</text>
+<line x1="70" y1="145.0" x2="900" y2="145.0" style="stroke:#e1e0d9;stroke-width:1"/>
+<text x="62" y="149.0" text-anchor="end" font-size="11" class="tm">512</text>
+<line x1="70" y1="92.5" x2="900" y2="92.5" style="stroke:#e1e0d9;stroke-width:1"/>
+<text x="62" y="96.5" text-anchor="end" font-size="11" class="tm">768</text>
+<line x1="70" y1="40.0" x2="900" y2="40.0" style="stroke:#e1e0d9;stroke-width:1"/>
+<text x="62" y="44.0" text-anchor="end" font-size="11" class="tm">1024</text>
+<text x="70.0" y="268" text-anchor="middle" font-size="11" class="tm">0</text>
+<text x="153.0" y="268" text-anchor="middle" font-size="11" class="tm">20</text>
+<text x="236.0" y="268" text-anchor="middle" font-size="11" class="tm">40</text>
+<text x="319.0" y="268" text-anchor="middle" font-size="11" class="tm">60</text>
+<text x="402.0" y="268" text-anchor="middle" font-size="11" class="tm">80</text>
+<text x="485.0" y="268" text-anchor="middle" font-size="11" class="tm">100</text>
+<text x="568.0" y="268" text-anchor="middle" font-size="11" class="tm">120</text>
+<text x="651.0" y="268" text-anchor="middle" font-size="11" class="tm">140</text>
+<text x="734.0" y="268" text-anchor="middle" font-size="11" class="tm">160</text>
+<text x="817.0" y="268" text-anchor="middle" font-size="11" class="tm">180</text>
+<text x="900.0" y="268" text-anchor="middle" font-size="11" class="tm">200</text>
+<line x1="70" y1="250" x2="900" y2="250" style="stroke:#c3c2b7;stroke-width:1.2"/>
+<text x="900" y="286" text-anchor="end" font-size="11" class="tm">time (ms)</text>
+<path d="M70.0,250.0 L74.2,245.5 L78.3,241.1 L82.5,236.8 L86.6,232.6 L90.8,228.4 L94.9,224.4 L99.1,220.5 L103.2,216.6 L107.3,212.8 L111.5,209.1 L115.7,205.5 L119.8,201.9 L124.0,198.5 L128.1,195.1 L132.2,191.7 L136.4,188.5 L140.6,185.3 L144.7,182.2 L148.8,179.1 L153.0,176.2 L157.1,173.3 L161.3,170.4 L165.4,167.6 L169.6,164.9 L173.8,162.2 L177.9,159.6 L182.1,157.0 L186.2,154.5 L190.3,152.0 L194.5,149.6 L198.7,147.3 L202.8,145.0 L207.0,142.8 L211.1,140.5 L215.2,138.4 L219.4,136.3 L223.6,134.2 L227.7,132.2 L231.8,130.2 L236.0,128.3 L240.1,126.4 L244.3,124.6 L248.4,122.7 L252.6,121.0 L256.8,119.2 L260.9,117.5 L265.0,115.9 L269.2,114.2 L273.4,112.7 L277.5,111.1 L281.6,109.6 L285.8,108.1 L290.0,106.6 L294.1,105.2 L298.2,103.8 L302.4,102.4 L306.5,101.1 L310.7,99.8 L314.9,98.5 L319.0,97.3 L323.1,96.0 L327.3,94.8 L331.4,93.6 L335.6,92.5 L339.8,91.4 L343.9,90.3 L348.1,89.2 L352.2,88.1 L356.3,87.1 L360.5,86.1 L364.6,85.1 L368.8,84.1 L372.9,83.2 L377.1,82.3 L381.2,81.4 L385.4,80.5 L389.6,79.6 L393.7,78.8 L397.9,77.9 L402.0,77.1 L406.2,76.3 L410.3,75.5 L414.4,74.8 L418.6,74.0 L422.8,73.3 L426.9,72.6 L431.1,71.9 L435.2,71.2 L439.4,70.5 L443.5,69.9 L447.7,69.3 L451.8,68.6 L456.0,68.0 L460.1,67.4 L464.2,66.8 L468.4,66.2 L472.6,65.7 L476.7,65.1 L480.9,64.6 L485.0,64.1 L489.1,63.6 L493.3,63.1 L497.4,62.6 L501.6,62.1 L505.8,61.6 L509.9,61.1 L514.0,60.7 L518.2,60.2 L522.4,59.8 L526.5,59.4 L530.7,59.0 L534.8,58.6 L538.9,58.2 L543.1,57.8 L547.2,57.4 L551.4,57.0 L555.5,56.7 L559.7,56.3 L563.8,56.0 L568.0,55.6" style="fill:none;stroke:#2a78d6;stroke-width:2.5"/>
+<path d="M568.0,55.6 L572.1,59.8 L576.3,63.8 L580.5,67.8 L584.6,71.7 L588.8,75.6 L592.9,79.3 L597.0,83.0 L601.2,86.5 L605.4,90.0 L609.5,93.5 L613.6,96.8 L617.8,100.1 L622.0,103.3 L626.1,106.5 L630.2,109.5 L634.4,112.5 L638.6,115.5 L642.7,118.4 L646.8,121.2 L651.0,124.0 L655.1,126.7 L659.3,129.3 L663.4,131.9 L667.6,134.4 L671.8,136.9 L675.9,139.3 L680.0,141.7 L684.2,144.0 L688.4,146.3 L692.5,148.5 L696.6,150.7 L700.8,152.8 L705.0,154.9 L709.1,156.9 L713.2,158.9 L717.4,160.9 L721.6,162.8 L725.7,164.6 L729.9,166.5 L734.0,168.3 L738.2,170.0 L742.3,171.7 L746.4,173.4 L750.6,175.1 L754.8,176.7 L758.9,178.2 L763.0,179.8 L767.2,181.3 L771.4,182.7 L775.5,184.2 L779.6,185.6 L783.8,187.0 L788.0,188.3 L792.1,189.6 L796.2,190.9 L800.4,192.2 L804.5,193.4 L808.7,194.7 L812.9,195.8 L817.0,197.0 L821.1,198.1 L825.3,199.3 L829.5,200.3 L833.6,201.4 L837.8,202.4 L841.9,203.5 L846.1,204.5 L850.2,205.4 L854.3,206.4 L858.5,207.3 L862.6,208.2 L866.8,209.1 L870.9,210.0 L875.1,210.9 L879.2,211.7 L883.4,212.5 L887.5,213.3 L891.7,214.1 L895.9,214.9 L900.0,215.6" style="fill:none;stroke:#2a78d6;stroke-width:2.5;stroke-dasharray:6 4"/>
+<circle cx="202.8" cy="145.0" r="4.5" style="fill:#d03b3b"/>
+<text x="210.8" y="161.0" text-anchor="start" font-size="12" font-weight="700">32 ms: 512</text>
+<circle cx="378.3" cy="82.0" r="4.5" style="fill:#d03b3b"/>
+<text x="366.3" y="74.0" text-anchor="end" font-size="12" font-weight="700">≈ 74 ms: 819 (80% of big)</text>
+<circle cx="700.8" cy="152.8" r="4.5" style="fill:#d03b3b"/>
+<text x="708.8" y="142.8" text-anchor="start" font-size="12" font-weight="700">32 ms asleep: halved</text>
+
+</svg>
