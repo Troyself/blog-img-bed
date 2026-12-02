@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Performance per MHz and frequency">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="250" fill="#fcfcfb"/>
+
+<text x="20" y="30" font-weight="700">Performance = work per beat (performance per MHz) × beats per second (frequency)</text>
+<rect x="20" y="50" width="410" height="180" rx="12" class="box" style="stroke:#2a78d6;stroke-width:2"/>
+<text x="36" y="76" font-weight="700">Big core</text>
+<text x="36" y="100" font-size="13" class="t2">5.0 units of work per beat (strong microarchitecture)</text>
+<g>
+<rect x="36" y="114" width="30" height="50" rx="4" class="x"/><rect x="72" y="114" width="30" height="50" rx="4" class="x"/><rect x="108" y="114" width="30" height="50" rx="4" class="x"/>
+<rect x="144" y="114" width="30" height="50" rx="4" class="x"/><rect x="180" y="114" width="30" height="50" rx="4" class="x"/>
+</g>
+<text x="230" y="144" font-size="13" class="t2">← work done in one beat</text>
+<text x="36" y="190" font-size="13">× 3000 MHz (3 billion beats per second)</text>
+<text x="36" y="214" font-size="13" font-weight="700">= 15000 units / s</text>
+<rect x="450" y="50" width="410" height="180" rx="12" class="box" style="stroke:#eb6834;stroke-width:2"/>
+<text x="466" y="76" font-weight="700">Little core</text>
+<text x="466" y="100" font-size="13" class="t2">2.5 units of work per beat (weaker microarchitecture)</text>
+<g>
+<rect x="466" y="114" width="30" height="50" rx="4" class="r"/><rect x="502" y="114" width="30" height="50" rx="4" class="r"/>
+<rect x="538" y="139" width="30" height="25" rx="4" class="r"/>
+</g>
+<text x="590" y="144" font-size="13" class="t2">← work done in one beat</text>
+<text x="466" y="190" font-size="13">× 2000 MHz (2 billion beats per second)</text>
+<text x="466" y="214" font-size="13" font-weight="700">= 5000 units / s</text>
+
+</svg>
