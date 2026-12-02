@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" width="940" height="330" role="img" aria-label="uclamp 对 fits 的影响">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="330" fill="#fcfcfb"/>
+
+<text x="20" y="28" font-weight="700">在小核（capacity 341，门槛 273）上判断 util_fits_cpu()</text>
+<rect x="20" y="54" width="900" height="48" rx="8" class="box"/>
+<text x="36" y="82" font-size="13" font-weight="700">没设 uclamp</text>
+<text x="200" y="82" font-size="13">util 500</text>
+<text x="290" y="82" font-size="13" class="t2">500 ≥ 273</text>
+<text x="470" y="82" font-size="13" font-weight="700" style="fill:#d03b3b">放不下 → 0</text>
+<text x="660" y="82" font-size="12" class="t2">这个任务在小核上是 misfit</text>
+<rect x="20" y="112" width="900" height="48" rx="8" class="box"/>
+<text x="36" y="140" font-size="13" font-weight="700">uclamp_max = 200</text>
+<text x="200" y="140" font-size="13">util 500</text>
+<text x="290" y="140" font-size="13" class="t2">max 200 ≤ 小核 341</text>
+<text x="470" y="140" font-size="13" font-weight="700" style="fill:#0ca30c">算放得下 → 1</text>
+<text x="660" y="140" font-size="12" class="t2">人说它不需要更强：留在小核也行</text>
+<rect x="20" y="170" width="900" height="48" rx="8" class="box"/>
+<text x="36" y="198" font-size="13" font-weight="700">uclamp_min = 200</text>
+<text x="200" y="198" font-size="13">util 100</text>
+<text x="290" y="198" font-size="13" class="t2">min 200 ≤ 小核 341</text>
+<text x="470" y="198" font-size="13" font-weight="700" style="fill:#0ca30c">放得下 → 1</text>
+<text x="660" y="198" font-size="12" class="t2">要求的性能小核给得起</text>
+<rect x="20" y="228" width="900" height="48" rx="8" class="box"/>
+<text x="36" y="256" font-size="13" font-weight="700">uclamp_min = 600</text>
+<text x="200" y="256" font-size="13">util 100</text>
+<text x="290" y="256" font-size="13" class="t2">min 600 > 小核 341</text>
+<text x="470" y="256" font-size="13" font-weight="700" style="fill:#fab219">装得下但不理想 → −1</text>
+<text x="660" y="256" font-size="12" class="t2">util 本身放得下，但人要求更强的核</text>
+<text x="20" y="306" font-size="13" class="t2">task_fits_cpu() 只认 1 为"放得下"；−1 留给唤醒挑核时当"实在没有更好的再用"（04 讲）。</text>
+
+</svg>
