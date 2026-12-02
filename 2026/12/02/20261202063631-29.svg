@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 290" width="940" height="290" role="img" aria-label="Two tasks with the same utilization but different weight">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="290" fill="#fcfcfb"/>
+
+<text x="20" y="28" font-weight="700">top shows 75% for both, but they are very different tasks</text>
+<text x="170" y="52" font-size="12" class="tm">one 16 ms period (dark = running)</text>
+<text x="920" y="52" text-anchor="end" font-size="12" class="tm">as "time on a big core at max"</text>
+<text x="20" y="82" font-size="14" font-weight="700">Task X</text>
+<text x="20" y="102" font-size="12" class="t2">big core, 3.0 GHz</text>
+<rect x="170" y="62" width="320" height="30" rx="4" class="boxg"/>
+<rect x="170" y="62" width="240" height="30" rx="4" class="x"/>
+<text x="290" y="82" text-anchor="middle" font-size="12">runs 12 ms</text>
+<text x="510" y="82" font-size="14" font-weight="700">utilization 75%</text>
+<text x="170" y="114" font-size="12" class="t2">really heavy: 12 ms of big core every 16 ms</text>
+<text x="920" y="82" text-anchor="end" font-size="14" font-weight="700" style="fill:#d03b3b">util 768</text>
+<text x="20" y="178" font-size="14" font-weight="700">Task Y</text>
+<text x="20" y="198" font-size="12" class="t2">little core, 1.0 GHz</text>
+<rect x="170" y="158" width="320" height="30" rx="4" class="boxg"/>
+<rect x="170" y="158" width="240" height="30" rx="4" class="r"/>
+<text x="290" y="178" text-anchor="middle" font-size="12">runs 12 ms</text>
+<text x="510" y="178" font-size="14" font-weight="700">utilization 75%</text>
+<text x="170" y="210" font-size="12" class="t2">actually light: only 2 ms on a big core</text>
+<text x="920" y="178" text-anchor="end" font-size="14" font-weight="700" style="fill:#d03b3b">util 128</text>
+<line x1="20" y1="242" x2="920" y2="242" class="edgem"/>
+<text x="20" y="268" font-size="13" class="t2">Utilization depends on the task and its core, and changes when it moves. util depends only on the task's work, wherever it runs.</text>
+
+</svg>
