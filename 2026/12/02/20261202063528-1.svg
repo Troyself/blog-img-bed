@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200" role="img" aria-label="capacity-dmips-mhz 的测量步骤">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="1000" height="200" fill="#fcfcfb"/>
+
+<rect x="20" y="30" width="216" height="110" rx="10" class="box"/>
+<text x="34" y="54" font-weight="700">① 固定频率</text>
+<text x="34" y="78" font-size="13" class="t2">governor = performance</text>
+<text x="34" y="98" font-size="13" class="t2">或把频率钉死</text>
+<text x="34" y="118" font-size="13" class="t2">用 cycles 计数核对</text>
+<rect x="268" y="30" width="216" height="110" rx="10" class="box"/>
+<text x="282" y="54" font-weight="700">② 绑核跑测试</text>
+<text x="282" y="78" font-size="13" class="t2">taskset -c 0 ./dhrystone</text>
+<text x="282" y="98" font-size="13" class="t2">taskset -c 4 ./dhrystone</text>
+<text x="282" y="118" font-size="13" class="t2">同一二进制，多跑几次</text>
+<rect x="516" y="30" width="216" height="110" rx="10" class="box"/>
+<text x="530" y="54" font-weight="700">③ 除以频率</text>
+<text x="530" y="78" font-size="13" class="t2">大：15000 / 3000 = 5.0</text>
+<text x="530" y="98" font-size="13" class="t2">小：5000 / 2000 = 2.5</text>
+<text x="530" y="118" font-size="13" class="t2">单位 DMIPS/MHz</text>
+<rect x="764" y="30" width="216" height="110" rx="10" class="box" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="778" y="54" font-weight="700">④ 归一化写进 DT</text>
+<text x="778" y="78" font-size="13" class="t2">最强的 = 1024</text>
+<text x="778" y="98" font-size="13">大核：<tspan font-weight="700">1024</tspan></text>
+<text x="778" y="118" font-size="13">小核：1024×2.5/5.0 = <tspan font-weight="700">512</tspan></text>
+<line x1="236" y1="85" x2="266" y2="85" class="edge" marker-end="url(#arr)"/>
+<line x1="484" y1="85" x2="514" y2="85" class="edge" marker-end="url(#arr)"/>
+<line x1="732" y1="85" x2="762" y2="85" class="edge" marker-end="url(#arr)"/>
+<text x="500" y="176" text-anchor="middle" font-size="13" class="t2">已经除过频率，所以两种核不必在同一个频率下测；DT 里只有相对比例有意义</text>
+
+</svg>
