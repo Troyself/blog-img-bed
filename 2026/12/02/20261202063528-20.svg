@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 280" width="940" height="280" role="img" aria-label="capacity_of 的组成">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="280" fill="#fcfcfb"/>
+
+<text x="20" y="28" font-weight="700">一个大核的 1024 被谁分走了（宽度只是示意）</text>
+<rect x="20" y="48" width="900" height="44" rx="6" class="boxg"/>
+<rect x="20" y="48" width="88" height="44" rx="6" style="fill:#fab219;opacity:.55"/>
+<rect x="108" y="48" width="132" height="44" style="fill:#d03b3b;opacity:.35"/>
+<rect x="240" y="48" width="66" height="44" style="fill:#6250d6;opacity:.35"/>
+<rect x="306" y="48" width="614" height="44" rx="6" class="x"/>
+<text x="64" y="75" text-anchor="middle" font-size="12">温控</text>
+<text x="174" y="75" text-anchor="middle" font-size="12">RT / DL</text>
+<text x="273" y="75" text-anchor="middle" font-size="12">中断</text>
+<text x="613" y="75" text-anchor="middle" font-size="13" font-weight="700">capacity_of：剩给普通任务的</text>
+<text x="20" y="122" font-weight="700" font-size="14">每一段都是"测"出来的，不是事先分好的：</text>
+<rect x="20" y="136" width="14" height="14" rx="3" style="fill:#fab219;opacity:.55"/>
+<text x="44" y="148" font-size="13">温控：温度高时，cpufreq 的最高频率被压到比如 80%，就扣掉 20%</text>
+<rect x="20" y="162" width="14" height="14" rx="3" style="fill:#d03b3b;opacity:.35"/>
+<text x="44" y="174" font-size="13">RT / DL：它们各有一个水桶（同一套 PELT），水位 = 最近占掉这个核多少</text>
+<rect x="20" y="188" width="14" height="14" rx="3" style="fill:#6250d6;opacity:.35"/>
+<text x="44" y="200" font-size="13">中断：也有一个水桶，记录最近花在中断上的时间（要开 CONFIG_IRQ_TIME_ACCOUNTING）</text>
+<rect x="20" y="214" width="14" height="14" rx="3" class="x"/>
+<text x="44" y="226" font-size="13">剩下的就是 capacity_of。负载均衡时顺手重算一次，存在 rq->cpu_capacity 里</text>
+<text x="20" y="262" font-size="13" class="t2">fits 拿任务的 util 和 capacity_of 比：核被 RT 任务占得多，普通任务就"放不下"了。</text>
+
+</svg>
