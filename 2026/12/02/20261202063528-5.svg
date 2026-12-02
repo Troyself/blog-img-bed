@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="示例芯片 die 0 的 cache 结构">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="300" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="848" height="272" rx="12" class="boxg"/>
+<text x="32" y="40" font-weight="700">die 0（示例芯片）</text>
+<rect x="32" y="54" width="400" height="190" rx="10" class="box"/>
+<text x="46" y="76" font-weight="700">大核簇（4 核）</text>
+<rect x="44" y="88" width="88" height="78" rx="6" class="x"/>
+<rect x="140" y="88" width="88" height="78" rx="6" class="x"/>
+<rect x="236" y="88" width="88" height="78" rx="6" class="x"/>
+<rect x="332" y="88" width="88" height="78" rx="6" class="x"/>
+<rect x="452" y="54" width="396" height="190" rx="10" class="box"/>
+<text x="466" y="76" font-weight="700">小核簇（4 核）</text>
+<rect x="464" y="88" width="88" height="78" rx="6" class="r"/>
+<rect x="560" y="88" width="88" height="78" rx="6" class="r"/>
+<rect x="656" y="88" width="88" height="78" rx="6" class="r"/>
+<rect x="752" y="88" width="88" height="78" rx="6" class="r"/>
+<text x="88" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu0</text>
+<text x="88" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="88" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="184" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu1</text>
+<text x="184" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="184" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="280" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu2</text>
+<text x="280" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="280" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="376" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu3</text>
+<text x="376" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="376" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="508" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu4</text>
+<text x="508" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="508" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="604" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu5</text>
+<text x="604" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="604" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="700" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu6</text>
+<text x="700" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="700" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<text x="796" y="108" text-anchor="middle" font-weight="700" font-size="13">cpu7</text>
+<text x="796" y="130" text-anchor="middle" font-size="12" class="t2">L1 私有</text>
+<text x="796" y="152" text-anchor="middle" font-size="12" class="t2">L2 私有</text>
+<rect x="44" y="178" width="376" height="50" rx="6" class="x"/>
+<text x="232" y="200" text-anchor="middle" font-weight="700">L3：4 个大核共享</text>
+<text x="232" y="219" text-anchor="middle" font-size="12" style="fill:#d03b3b" font-weight="700">← 大核的 LLC（最后一级 cache）</text>
+<rect x="464" y="178" width="376" height="50" rx="6" class="r"/>
+<text x="652" y="200" text-anchor="middle" font-weight="700">L3：4 个小核共享</text>
+<text x="652" y="219" text-anchor="middle" font-size="12" style="fill:#d03b3b" font-weight="700">← 小核的 LLC</text>
+<text x="440" y="270" text-anchor="middle" font-size="13" class="t2">大核和小核之间<tspan font-weight="700" style="fill:#0b0b0b">没有共享的 CPU cache</tspan>，只通过一致性互联和内存相通</text>
+
+</svg>
