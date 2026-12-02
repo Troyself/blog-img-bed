@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-label="共享变量和任务迁移的 snoop 过程">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="400" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="420" height="372" rx="12" class="boxg"/>
+<text x="32" y="40" font-weight="700">场景 1：两个线程共享变量 a</text>
+<text x="32" y="60" font-size="12" class="t2">线程 A 在 cpu0（大核），线程 B 在 cpu4（小核）</text>
+<g font-size="12">
+<text x="300" y="84" text-anchor="middle" class="tm">cpu0 的 a</text><text x="390" y="84" text-anchor="middle" class="tm">cpu4 的 a</text>
+<text x="32" y="112">① A 读 a（从内存来）</text>
+<rect x="276" y="98" width="48" height="22" rx="4" class="x"/><text x="300" y="114" text-anchor="middle">S</text>
+<rect x="366" y="98" width="48" height="22" rx="4" class="box"/><text x="390" y="114" text-anchor="middle" class="tm">—</text>
+<text x="32" y="152">② B 读 a：没有 → <tspan font-weight="700">问别人</tspan></text>
+<rect x="276" y="138" width="48" height="22" rx="4" class="x"/><text x="300" y="154" text-anchor="middle">S</text>
+<rect x="366" y="138" width="48" height="22" rx="4" class="r"/><text x="390" y="154" text-anchor="middle">S</text>
+<text x="32" y="192">③ A 写 a：<tspan font-weight="700">通知 B 作废</tspan></text>
+<rect x="276" y="178" width="48" height="22" rx="4" class="x"/><text x="300" y="194" text-anchor="middle" font-weight="700">M</text>
+<rect x="366" y="178" width="48" height="22" rx="4" class="box" style="stroke:#d03b3b"/><text x="390" y="194" text-anchor="middle" style="fill:#d03b3b">I</text>
+<text x="32" y="232">④ B 再读 a：作废了 → <tspan font-weight="700">问别人</tspan></text>
+<text x="32" y="250" class="t2">　cpu0 交出最新值</text>
+<rect x="276" y="218" width="48" height="22" rx="4" class="x"/><text x="300" y="234" text-anchor="middle">S</text>
+<rect x="366" y="218" width="48" height="22" rx="4" class="r"/><text x="390" y="234" text-anchor="middle">S</text>
+</g>
+<line x1="32" y1="272" x2="420" y2="272" class="edgem"/>
+<text x="32" y="298" font-size="12" class="t2">③ 是"写时作废"</text>
+<text x="32" y="320" font-size="12" class="t2">② ④ 是"读时去别人那里拿"</text>
+<text x="32" y="342" font-size="12" class="t2">B 能读到 A 改的新值，靠的正是 ④</text>
+<rect x="452" y="14" width="412" height="372" rx="12" class="boxg"/>
+<text x="468" y="40" font-weight="700">场景 2：一个任务从 cpu0 搬到 cpu4</text>
+<text x="468" y="60" font-size="12" class="t2">任务 T 在 cpu0 上写过一个缓冲区 buf</text>
+<g font-size="12">
+<text x="726" y="84" text-anchor="middle" class="tm">cpu0 里</text><text x="810" y="84" text-anchor="middle" class="tm">cpu4 里</text>
+<text x="468" y="112">① T 在 cpu0 写 buf</text>
+<rect x="702" y="98" width="48" height="22" rx="4" class="x"/><text x="726" y="114" text-anchor="middle" font-weight="700">M</text>
+<rect x="786" y="98" width="48" height="22" rx="4" class="box"/><text x="810" y="114" text-anchor="middle" class="tm">—</text>
+<text x="468" y="152">② 调度器把 T 搬到 cpu4</text>
+<text x="468" y="170" class="t2">　（硬件不知道，cache 不动）</text>
+<rect x="702" y="138" width="48" height="22" rx="4" class="x"/><text x="726" y="154" text-anchor="middle" font-weight="700">M</text>
+<rect x="786" y="138" width="48" height="22" rx="4" class="box"/><text x="810" y="154" text-anchor="middle" class="tm">—</text>
+<text x="468" y="212">③ T 在 cpu4 读 buf：没有 →</text>
+<text x="468" y="230"><tspan font-weight="700">　问别人</tspan>，cpu0 交出来</text>
+<rect x="702" y="198" width="48" height="22" rx="4" class="x"/><text x="726" y="214" text-anchor="middle">S</text>
+<rect x="786" y="198" width="48" height="22" rx="4" class="r"/><text x="810" y="214" text-anchor="middle">S</text>
+</g>
+<line x1="468" y1="272" x2="848" y2="272" class="edgem"/>
+<text x="468" y="298" font-size="12" class="t2">对硬件来说，③ 和场景 1 的 ④ <tspan font-weight="700" style="fill:#0b0b0b">一模一样</tspan>：</text>
+<text x="468" y="320" font-size="12" class="t2">"cpu4 要读一个只在 cpu0 cache 里的地址"</text>
+<text x="468" y="342" font-size="12" class="t2">区别只是：迁移时，任务用到的<tspan font-weight="700" style="fill:#0b0b0b">每一条</tspan>数据</text>
+<text x="468" y="362" font-size="12" class="t2">都要这样问一次，所以搬家后会慢一阵</text>
+
+</svg>
