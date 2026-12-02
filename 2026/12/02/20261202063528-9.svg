@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="拓扑建立的总流程">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="960" height="300" fill="#fcfcfb"/>
+
+<rect x="16" y="30" width="204" height="96" rx="10" class="box"/>
+<text x="30" y="54" font-weight="700">① 读 DT</text>
+<text x="30" y="76" font-size="13" class="t2">cpu-map（簇/核）</text>
+<text x="30" y="95" font-size="13" class="t2">cache 节点（谁共享）</text>
+<text x="30" y="114" font-size="13" class="t2">NUMA（哪个 die）</text>
+<rect x="260" y="30" width="204" height="96" rx="10" class="box"/>
+<text x="274" y="54" font-weight="700">② 分层</text>
+<text x="274" y="76" font-size="13" class="t2">MC = 共享 LLC 的一组</text>
+<text x="274" y="95" font-size="13" class="t2">PKG = 一个 die</text>
+<text x="274" y="114" font-size="13" class="t2">NUMA = 跨 die</text>
+<rect x="504" y="30" width="204" height="96" rx="10" class="box"/>
+<text x="518" y="54" font-weight="700">③ 每层数一数</text>
+<text x="518" y="76" font-size="13" class="t2">有几种 capacity？</text>
+<text x="518" y="95" font-size="13" class="t2">2 种以上 → ASYM</text>
+<text x="518" y="114" font-size="13" class="t2">种类齐全 → 再加 FULL</text>
+<rect x="748" y="30" width="196" height="96" rx="10" class="box"/>
+<text x="762" y="54" font-weight="700">④ 得到 3 样东西</text>
+<text x="762" y="76" font-size="13" class="t2">见下方</text>
+<line x1="220" y1="78" x2="258" y2="78" class="edge" marker-end="url(#arr)"/>
+<line x1="464" y1="78" x2="502" y2="78" class="edge" marker-end="url(#arr)"/>
+<line x1="708" y1="78" x2="746" y2="78" class="edge" marker-end="url(#arr)"/>
+<line x1="846" y1="126" x2="846" y2="150" class="edge"/>
+<line x1="160" y1="150" x2="846" y2="150" class="edge"/>
+<line x1="160" y1="150" x2="160" y2="170" class="edge" marker-end="url(#arr)"/>
+<line x1="480" y1="150" x2="480" y2="170" class="edge" marker-end="url(#arr)"/>
+<line x1="800" y1="150" x2="800" y2="170" class="edge" marker-end="url(#arr)"/>
+<rect x="16" y="172" width="288" height="108" rx="10" class="boxg"/>
+<text x="30" y="196" font-weight="700">A. 全局开关</text>
+<text x="30" y="218" font-size="13" class="t2">"系统里有没有大小核？"</text>
+<text x="30" y="240" font-size="13" class="t2">任何一层有 ASYM 就打开</text>
+<text x="30" y="262" font-size="13" class="t2">关着 → 大小核逻辑全跳过</text>
+<rect x="336" y="172" width="288" height="108" rx="10" class="boxg"/>
+<text x="350" y="196" font-weight="700">B. 每层的 ASYM 标志</text>
+<text x="350" y="218" font-size="13" class="t2">"这一层的组强弱不同吗？"</text>
+<text x="350" y="240" font-size="13" class="t2">给<tspan font-weight="700" style="fill:#0b0b0b">负载均衡</tspan>用</text>
+<text x="350" y="262" font-size="13" class="t2">（每层各做各的）</text>
+<rect x="656" y="172" width="288" height="108" rx="10" class="boxg"/>
+<text x="670" y="196" font-weight="700">C. "挑核范围"指针</text>
+<text x="670" y="218" font-size="13" class="t2">= 最低一个带 FULL 的层</text>
+<text x="670" y="240" font-size="13" class="t2">给<tspan font-weight="700" style="fill:#0b0b0b">唤醒选核</tspan>用</text>
+<text x="670" y="262" font-size="13" class="t2">示例芯片上 = PKG 层</text>
+
+</svg>
