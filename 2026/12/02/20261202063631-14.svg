@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 130" width="880" height="130" role="img" aria-label="Levels with a wrong cache description">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="130" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="848" height="102" rx="12" class="box" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="32" y="40" font-weight="700">Only one level, MC: cpu 0-7</text>
+<text x="848" y="40" text-anchor="end" font-size="13" class="t2">PKG has the same span and is removed</text>
+<rect x="32" y="56" width="62" height="40" rx="6" class="x"/>
+<rect x="102" y="56" width="62" height="40" rx="6" class="x"/>
+<rect x="172" y="56" width="62" height="40" rx="6" class="x"/>
+<rect x="242" y="56" width="62" height="40" rx="6" class="x"/>
+<rect x="312" y="56" width="62" height="40" rx="6" class="r"/>
+<rect x="382" y="56" width="62" height="40" rx="6" class="r"/>
+<rect x="452" y="56" width="62" height="40" rx="6" class="r"/>
+<rect x="522" y="56" width="62" height="40" rx="6" class="r"/>
+<text x="610" y="72" font-size="13" style="fill:#d03b3b" font-weight="700">The scheduler thinks</text>
+<text x="610" y="92" font-size="13" style="fill:#d03b3b" font-weight="700">all 8 cores share a cache</text>
+
+</svg>
