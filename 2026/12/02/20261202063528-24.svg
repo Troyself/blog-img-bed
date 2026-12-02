@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 312" width="940" height="312" role="img" aria-label="频率和 capacity 折算">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="312" fill="#fcfcfb"/>
+
+<text x="20" y="28" font-weight="700">同一个任务：每 16 ms 来一批固定的活，在不同核、不同频率上跑</text>
+<text x="150" y="56" font-size="12" class="tm">一个 16 ms 周期（深色 = 在跑）</text>
+<text x="500" y="56" font-size="12" class="tm">计入水桶 = 实际时间 × 强弱比（341/1024≈1/3）× 频率比</text>
+<text x="20" y="90" font-size="13" font-weight="700">大核 3.0 GHz</text>
+<rect x="150" y="70" width="320" height="30" rx="4" class="boxg"/>
+<rect x="150" y="70" width="40" height="30" rx="4" class="x"/>
+<text x="156" y="116" font-size="12" class="t2">跑 2 ms，占 12.5%</text>
+<text x="500" y="90" font-size="13" class="t2">2 ms × 1 × 1</text>
+<text x="726" y="90" font-size="13">= 2 ms → util ≈ <tspan font-weight="700">128</tspan></text>
+<text x="20" y="154" font-size="13" font-weight="700">小核 2.0 GHz</text>
+<rect x="150" y="134" width="320" height="30" rx="4" class="boxg"/>
+<rect x="150" y="134" width="120" height="30" rx="4" class="r"/>
+<text x="156" y="180" font-size="12" class="t2">跑 6 ms，占 37.5%</text>
+<text x="500" y="154" font-size="13" class="t2">6 ms × 1/3 × 1</text>
+<text x="726" y="154" font-size="13">= 2 ms → util ≈ <tspan font-weight="700">128</tspan></text>
+<text x="20" y="218" font-size="13" font-weight="700">小核 1.0 GHz</text>
+<rect x="150" y="198" width="320" height="30" rx="4" class="boxg"/>
+<rect x="150" y="198" width="240" height="30" rx="4" class="r"/>
+<text x="156" y="244" font-size="12" class="t2">跑 12 ms，占 75%</text>
+<text x="500" y="218" font-size="13" class="t2">12 ms × 1/3 × 1/2</text>
+<text x="726" y="218" font-size="13">= 2 ms → util ≈ <tspan font-weight="700">128</tspan></text>
+<line x1="20" y1="252" x2="920" y2="252" class="edgem"/>
+<text x="20" y="276" font-size="13" class="t2">按"占用率"算是 128 / 384 / 768；折算以后三处都是 128，表示"折成大核满频要干多久"。</text>
+<text x="20" y="298" font-size="13" class="t2">这样 util 才能直接和任何核的 capacity 比。</text>
+
+</svg>
