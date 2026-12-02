@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="880" height="230" role="img" aria-label="Levels when big and little cores share a cache">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="230" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="500" height="200" rx="12" class="box" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="32" y="40" font-weight="700">MC level: cpu 0-7 (big and little together)</text>
+<rect x="32" y="56" width="52" height="44" rx="6" class="x"/>
+<rect x="90" y="56" width="52" height="44" rx="6" class="x"/>
+<rect x="148" y="56" width="52" height="44" rx="6" class="x"/>
+<rect x="206" y="56" width="52" height="44" rx="6" class="x"/>
+<rect x="276" y="56" width="52" height="44" rx="6" class="r"/>
+<rect x="334" y="56" width="52" height="44" rx="6" class="r"/>
+<rect x="392" y="56" width="52" height="44" rx="6" class="r"/>
+<rect x="450" y="56" width="52" height="44" rx="6" class="r"/>
+<text x="145" y="122" text-anchor="middle" font-size="12" class="t2">big</text><text x="395" y="122" text-anchor="middle" font-size="12" class="t2">little</text>
+<rect x="32" y="134" width="476" height="40" rx="6" class="boxg" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="270" y="159" text-anchor="middle" font-weight="700">shared L3 (LLC)</text>
+<text x="32" y="200" font-size="13">This level already has both types → <tspan font-weight="700" style="fill:#d03b3b">MC is ASYM + FULL</tspan></text>
+<g font-size="13">
+<text x="540" y="42" font-weight="700">Compared with the example chip</text>
+<text x="540" y="68" class="t2">· big and little meet at the <tspan font-weight="700" style="fill:#0b0b0b">MC level</tspan></text>
+<text x="540" y="86" class="t2">  (the example chip: only at PKG)</text>
+<text x="540" y="110" class="t2">· core-selection range = MC (the LLC span)</text>
+<text x="540" y="134" class="t2">· big ↔ little moves happen at MC,</text>
+<text x="540" y="152" class="t2">  one CPU per group, most frequent</text>
+<text x="540" y="176" class="t2">· data hits in the shared L3, <tspan font-weight="700" style="fill:#0b0b0b">cheap</tspan></text>
+<text x="540" y="200" class="t2">· same mechanism, just a different level</text>
+</g>
+
+</svg>
