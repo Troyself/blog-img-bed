@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" role="img" aria-label="PELT as a bucket with a hole in the bottom">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="300" fill="#fcfcfb"/>
+
+<path d="M90,40 L150,40 L150,58" style="fill:none;stroke:#52514e;stroke-width:6;stroke-linecap:round"/>
+<path d="M150,64 L150,96" style="stroke:#2a78d6;stroke-width:4;stroke-dasharray:4 4"/>
+<text x="166" y="60" font-size="13" font-weight="700" style="fill:#2a78d6">Task running: pour</text>
+<text x="166" y="78" font-size="12" class="t2">a fixed 22 per 1 ms</text>
+<path d="M60,100 L84,260 L216,260 L240,100" style="fill:none;stroke:#52514e;stroke-width:3"/>
+<path d="M69.8,166 L84,260 L216,260 L230.2,166 Z" style="fill:#2a78d6;opacity:.35"/>
+<line x1="69.8" y1="166" x2="230.2" y2="166" style="stroke:#2a78d6;stroke-width:2"/>
+<line x1="252" y1="100" x2="268" y2="100" style="stroke:#c3c2b7"/><text x="274" y="104" font-size="11" class="tm">1024 (full)</text>
+<line x1="242" y1="166" x2="268" y2="166" style="stroke:#2a78d6"/><text x="274" y="170" font-size="12" font-weight="700" style="fill:#2a78d6">level = util_avg</text>
+<line x1="228" y1="260" x2="268" y2="260" style="stroke:#c3c2b7"/><text x="274" y="264" font-size="11" class="tm">0 (empty)</text>
+<path d="M150,262 L150,286" style="stroke:#2a78d6;stroke-width:3;stroke-dasharray:3 4"/>
+<text x="166" y="288" font-size="12" class="t2">Always leaking: 2.1% of the current water per 1 ms</text>
+<rect x="430" y="40" width="490" height="220" rx="12" class="box"/>
+<text x="450" y="70" font-weight="700">Every 1 ms, two steps</text>
+<text x="450" y="104" font-size="14">① Leak first: 2.1% of the water in it (more water, more leak)</text>
+<text x="450" y="134" font-size="14">② Then pour: a fixed 22 if it ran in this 1 ms, nothing if it slept</text>
+<line x1="450" y1="154" x2="900" y2="154" class="edgem"/>
+<text x="450" y="182" font-size="13" class="t2">· Always running: it rises ever slower and stops at 1024</text>
+<text x="450" y="208" font-size="13" class="t2">  (the leak is then 2.1% of 1024 ≈ 22, exactly what is poured)</text>
+<text x="450" y="234" font-size="13" class="t2">· Always sleeping: leak only, the level halves every 32 ms</text>
+
+</svg>
