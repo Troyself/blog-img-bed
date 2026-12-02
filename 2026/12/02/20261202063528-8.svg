@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290" role="img" aria-label="跨簇 cache miss 的取数路径">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="290" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="250" height="236" rx="12" class="box" style="stroke:#eb6834;stroke-width:2"/>
+<text x="32" y="40" font-weight="700">小核簇（任务刚搬来）</text>
+<rect x="40" y="56" width="200" height="34" rx="6" class="r"/><text x="140" y="78" text-anchor="middle" font-size="13">L1：没有 ✗</text>
+<rect x="40" y="104" width="200" height="34" rx="6" class="r"/><text x="140" y="126" text-anchor="middle" font-size="13">L2：没有 ✗</text>
+<rect x="40" y="152" width="200" height="34" rx="6" class="r"/><text x="140" y="174" text-anchor="middle" font-size="13">L3：没有 ✗</text>
+<text x="140" y="218" text-anchor="middle" font-size="12" class="t2">① 本地三级都没命中</text>
+<rect x="306" y="110" width="250" height="90" rx="12" class="boxg"/>
+<text x="431" y="136" text-anchor="middle" font-weight="700">一致性互联</text>
+<text x="431" y="158" text-anchor="middle" font-size="12" class="t2">② 查 snoop filter：</text>
+<text x="431" y="176" text-anchor="middle" font-size="12" class="t2">这条数据在谁的 cache 里？</text>
+<rect x="596" y="14" width="268" height="236" rx="12" class="box" style="stroke:#2a78d6;stroke-width:2"/>
+<text x="612" y="40" font-weight="700">大核簇（任务原来在这）</text>
+<rect x="630" y="56" width="210" height="34" rx="6" class="x"/><text x="735" y="78" text-anchor="middle" font-size="13">L1 / L2：可能还有</text>
+<rect x="630" y="104" width="210" height="34" rx="6" class="x"/><text x="735" y="126" text-anchor="middle" font-size="13">L3：可能还有</text>
+<text x="735" y="166" text-anchor="middle" font-size="12" class="t2">③ 被 snoop，把数据交出去</text>
+<text x="735" y="184" text-anchor="middle" font-size="12" class="t2">（小核要写时，所有权再转过来）</text>
+<text x="735" y="218" text-anchor="middle" font-size="12" class="t2">大核上的新任务会慢慢把它挤掉</text>
+<rect x="306" y="226" width="250" height="40" rx="8" class="box"/><text x="431" y="251" text-anchor="middle" font-size="13">DRAM（大核那边也没有时）</text>
+<path d="M240,169 L304,150" class="edge" marker-end="url(#arr)"/>
+<path d="M556,140 L628,121" class="edge" marker-end="url(#arr)"/>
+<path d="M628,90 C560,70 330,70 242,80" class="edge" style="stroke:#0ca30c" marker-end="url(#arr)"/>
+<text x="431" y="64" text-anchor="middle" font-size="12" style="fill:#0ca30c" font-weight="700">④ 数据经互联送回小核（通常比 DRAM 快，比本地命中慢）</text>
+<path d="M431,200 L431,224" class="edgem" marker-end="url(#arr)"/>
+
+</svg>
