@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" width="940" height="300" role="img" aria-label="负载均衡怎么发现 misfit">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="940" height="300" fill="#fcfcfb"/>
+
+<rect x="16" y="20" width="380" height="190" rx="12" class="box" style="stroke:#eb6834;stroke-width:2"/>
+<text x="32" y="46" font-weight="700">cpu4（小核）</text>
+<text x="32" y="74" font-size="13">① 每次时钟中断：当前任务放得下吗？</text>
+<text x="32" y="98" font-size="13">② 放不下 → 在<tspan font-weight="700">自己的 rq 上</tspan>记一笔</text>
+<rect x="44" y="118" width="324" height="64" rx="8" style="fill:#fab219;opacity:.25;stroke:#fab219;stroke-width:1.5"/>
+<text x="60" y="144" font-size="13" font-weight="700">rq(cpu4).misfit_task_load = 有</text>
+<text x="60" y="166" font-size="12" class="t2">像一张贴在 cpu4 门口的便签</text>
+<rect x="544" y="20" width="380" height="190" rx="12" class="box" style="stroke:#2a78d6;stroke-width:2"/>
+<text x="560" y="46" font-weight="700">cpu0（大核）做 PKG 层负载均衡</text>
+<text x="560" y="74" font-size="13">③ 逐个查看对面组 {4-7} 每个核的 rq</text>
+<text x="560" y="98" font-size="13">④ 看到 cpu4 的便签 → 这组有 misfit</text>
+<text x="560" y="122" font-size="13">⑤ 把这个任务拉到 cpu0 来</text>
+<text x="560" y="154" font-size="12" class="t2">只有带 ASYM 的层才看这张便签（02 第 5 节）</text>
+<path d="M542,110 C480,110 450,150 370,150" class="edge" marker-end="url(#arr)"/>
+<text x="458" y="102" text-anchor="middle" font-size="12" font-weight="700">去读</text>
+<text x="20" y="242" font-size="13" class="t2">没有谁"通知"谁：小核只是把便签贴在自己的 rq 上，大核做负载均衡时自己去看。③ 什么时候发生：</text>
+<text x="20" y="264" font-size="13" class="t2">周期均衡到点了（02 第 5 节）；大核刚变空闲时；或者 cpu4 在时钟中断里发现自己贴着便签、</text>
+<text x="20" y="286" font-size="13" class="t2">系统里又有在睡的空闲核，就主动叫醒一个来做均衡。细节 05 讲。</text>
+
+</svg>
