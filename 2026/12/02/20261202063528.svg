@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="不同情况下小核的 capacity">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="320" fill="#fcfcfb"/>
+
+<text x="20" y="28" font-weight="700">小核最后的 capacity（DT：大 1024、小 512；最高频率：大 3.0G、小 2.0G）</text>
+<text x="20" y="52" font-size="13" class="t2">大核在这四种情况下都是 1024：它的 raw 最大，就是归一化的基准。会算错的是另一边。</text>
+<text x="20" y="94" font-size="13">第 ① 次，没写 clocks（频率不参与）</text>
+<rect x="420" y="78" width="420" height="24" rx="4" class="boxg"/>
+<rect x="420" y="78" width="210" height="24" rx="4" style="fill:#d03b3b;opacity:.85"/>
+<text x="638" y="95" font-size="13" font-weight="700">512</text>
+<text x="20" y="146" font-size="13">第 ① 次，有 clocks，大核留在 1.6G、小核 2.0G</text>
+<rect x="420" y="130" width="420" height="24" rx="4" class="boxg"/>
+<rect x="420" y="130" width="262" height="24" rx="4" style="fill:#d03b3b;opacity:.85"/>
+<text x="690" y="147" font-size="13" font-weight="700">640</text>
+<text x="20" y="198" font-size="13">第 ① 次，有 clocks，两边碰巧都在最高频率</text>
+<rect x="420" y="182" width="420" height="24" rx="4" class="boxg"/>
+<rect x="420" y="182" width="140" height="24" rx="4" style="fill:#52514e;opacity:.85"/>
+<text x="568" y="199" font-size="13" font-weight="700">341</text>
+<text x="20" y="250" font-size="13">第 ② 次（所有核都有 policy）</text>
+<rect x="420" y="234" width="420" height="24" rx="4" class="boxg"/>
+<rect x="420" y="234" width="140" height="24" rx="4" style="fill:#0ca30c;opacity:.85"/>
+<text x="568" y="251" font-size="13" font-weight="700">341</text>
+<line x1="560" y1="70" x2="560" y2="282" class="edgem"/>
+<text x="560" y="300" text-anchor="middle" font-size="12" class="tm">正确值 341</text>
+
+</svg>
