@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="负载均衡和唤醒选核如何使用层">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="340" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="420" height="312" rx="12" class="boxg"/>
+<text x="32" y="40" font-weight="700">负载均衡：每一层各做各的</text>
+<text x="32" y="60" font-size="13" class="t2">每层只在自己下面的"组"之间搬任务</text>
+<text x="32" y="92" font-size="13" font-weight="700">PKG 层</text>
+<rect x="100" y="76" width="130" height="28" rx="6" class="x"/><text x="165" y="95" text-anchor="middle" font-size="13">组 {0-3}</text>
+<rect x="290" y="76" width="130" height="28" rx="6" class="r"/><text x="355" y="95" text-anchor="middle" font-size="13">组 {4-7}</text>
+<path d="M232,90 L288,90" class="edge" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="32" y="124" font-size="12" class="t2">在大核簇和小核簇之间搬。这层标了 ASYM，</text>
+<text x="32" y="142" font-size="12" class="t2">所以按大小核规则：把小核上跑不动的任务拉到大核</text>
+<text x="32" y="182" font-size="13" font-weight="700">MC 层</text>
+<rect x="100" y="166" width="30" height="28" rx="6" class="x"/>
+<text x="115" y="185" text-anchor="middle" font-size="11">0</text>
+<rect x="136" y="166" width="30" height="28" rx="6" class="x"/>
+<text x="151" y="185" text-anchor="middle" font-size="11">1</text>
+<rect x="172" y="166" width="30" height="28" rx="6" class="x"/>
+<text x="187" y="185" text-anchor="middle" font-size="11">2</text>
+<rect x="208" y="166" width="30" height="28" rx="6" class="x"/>
+<text x="223" y="185" text-anchor="middle" font-size="11">3</text>
+<path d="M130,200 Q148,214 166,200" class="edge" marker-end="url(#arr)"/>
+<path d="M166,200 Q184,214 202,200" class="edge" marker-end="url(#arr)"/>
+<text x="250" y="185" font-size="12" class="t2">每个 CPU 一组，簇内搬</text>
+<text x="32" y="234" font-size="12" class="t2">这层没标 ASYM：按普通规则，谁忙就分给谁</text>
+<line x1="32" y1="252" x2="420" y2="252" class="edgem"/>
+<text x="32" y="276" font-size="12">何时做：<tspan font-weight="700">每层都定期做</tspan>，层越高越少做；</text>
+<text x="32" y="296" font-size="12">CPU 刚变空闲时，从低层往高层逐层去拉，<tspan font-weight="700">拉到就停</tspan></text>
+<rect x="452" y="14" width="412" height="312" rx="12" class="boxg"/>
+<text x="468" y="40" font-weight="700">唤醒选核：直接用一个范围</text>
+<text x="468" y="60" font-size="13" class="t2">不一层层问，开机时就记好"去哪找"</text>
+<rect x="468" y="80" width="380" height="96" rx="10" class="box" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="482" y="102" font-size="13" font-weight="700">范围 = 最低一个带 FULL 的层 = PKG {0-7}</text>
+<rect x="482" y="116" width="38" height="26" rx="6" class="x"/>
+<rect x="526" y="116" width="38" height="26" rx="6" class="x"/>
+<rect x="570" y="116" width="38" height="26" rx="6" class="x"/>
+<rect x="614" y="116" width="38" height="26" rx="6" class="x"/><rect x="658" y="116" width="38" height="26" rx="6" class="r"/>
+<rect x="702" y="116" width="38" height="26" rx="6" class="r"/>
+<rect x="746" y="116" width="38" height="26" rx="6" class="r"/>
+<rect x="790" y="116" width="38" height="26" rx="6" class="r"/>
+<text x="482" y="164" font-size="12" class="t2">要 FULL：各种核都在里面，才一定找得到最强的</text>
+<text x="468" y="206" font-size="13" font-weight="700">在范围里怎么挑（04 详细讲）</text>
+<text x="468" y="228" font-size="12" class="t2">不开 EAS：找"空闲、而且放得下这个任务"的核；</text>
+<text x="468" y="246" font-size="12" class="t2">　　　　　都放不下，就挑 capacity 最大的空闲核</text>
+<text x="468" y="266" font-size="12" class="t2">开 EAS：　挑最省电的</text>
+<line x1="468" y1="284" x2="848" y2="284" class="edgem"/>
+<text x="468" y="306" font-size="12" class="t2">对比：没有大小核时，范围 = 共享 LLC 的 MC 层</text>
+
+</svg>
