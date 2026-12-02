@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 352" width="880" height="352" role="img" aria-label="三种 cache 结构和得到的层">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="352" fill="#fcfcfb"/>
+
+<text x="150" y="28" text-anchor="middle" font-weight="700">服务器芯片（举例）</text>
+<text x="440" y="28" text-anchor="middle" font-weight="700">芯片 B</text>
+<text x="730" y="28" text-anchor="middle" font-weight="700">示例芯片（大核簇）</text>
+<g font-size="12" class="tm"><text x="6" y="72">L1</text><text x="6" y="122">L2</text><text x="6" y="172">L3</text></g>
+<rect x="30" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="60" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="90" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="120" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="158" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="188" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="218" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="248" y="52" width="26" height="32" rx="6" class="x"/>
+<rect x="30" y="102" width="116" height="32" rx="5" class="box"/><text x="88" y="123" text-anchor="middle" font-size="12">L2：4 核共享</text>
+<rect x="154" y="102" width="116" height="32" rx="5" class="box"/><text x="212" y="123" text-anchor="middle" font-size="12">L2：4 核共享</text>
+<rect x="30" y="152" width="240" height="32" rx="5" class="box" style="stroke:#d03b3b;stroke-width:2.5"/><text x="150" y="173" text-anchor="middle" font-size="13">L3：8 核共享（LLC）</text>
+<rect x="350" y="52" width="40" height="32" rx="6" class="x"/>
+<rect x="397" y="52" width="40" height="32" rx="6" class="x"/>
+<rect x="444" y="52" width="40" height="32" rx="6" class="x"/>
+<rect x="491" y="52" width="40" height="32" rx="6" class="x"/>
+<rect x="350" y="102" width="181" height="32" rx="5" class="box" style="stroke:#d03b3b;stroke-width:2.5"/><text x="440" y="123" text-anchor="middle" font-size="13">L2：4 核共享（LLC）</text>
+<text x="440" y="173" text-anchor="middle" font-size="13" class="tm">（没有 L3）</text>
+<rect x="610" y="52" width="55" height="32" rx="6" class="x"/>
+<rect x="671" y="52" width="55" height="32" rx="6" class="x"/>
+<rect x="732" y="52" width="55" height="32" rx="6" class="x"/>
+<rect x="793" y="52" width="55" height="32" rx="6" class="x"/>
+<rect x="610" y="102" width="55" height="32" rx="6" class="box"/>
+<text x="637.5" y="123" text-anchor="middle" font-size="11">L2 私有</text>
+<rect x="671" y="102" width="55" height="32" rx="6" class="box"/>
+<text x="698.5" y="123" text-anchor="middle" font-size="11">L2 私有</text>
+<rect x="732" y="102" width="55" height="32" rx="6" class="box"/>
+<text x="759.5" y="123" text-anchor="middle" font-size="11">L2 私有</text>
+<rect x="793" y="102" width="55" height="32" rx="6" class="box"/>
+<text x="820.5" y="123" text-anchor="middle" font-size="11">L2 私有</text>
+<rect x="610" y="152" width="238" height="32" rx="5" class="box" style="stroke:#d03b3b;stroke-width:2.5"/><text x="729" y="173" text-anchor="middle" font-size="13">L3：4 核共享（LLC）</text>
+<text x="440" y="204" text-anchor="middle" font-size="11" class="tm">最上面一行每个方块 = 一个核（带私有 L1）；红框 = 最后一级 cache（LLC）</text>
+<line x1="20" y1="220" x2="860" y2="220" class="edgem"/>
+<text x="6" y="246" font-size="12" class="tm">结果</text>
+<g font-size="13">
+<text x="40" y="246"><tspan font-weight="700">MC</tspan> = 8 核（共享 L3 那组）</text>
+<text x="40" y="268"><tspan font-weight="700">CLS</tspan> = 4 核（MC 里共享 L2 的小组）</text>
+<text x="40" y="290"><tspan font-weight="700">PKG</tspan> = 整个 die</text>
+<text x="350" y="246"><tspan font-weight="700">MC</tspan> = 4 核（共享 L2 那组）</text>
+<text x="350" y="268"><tspan font-weight="700">CLS</tspan>：没有（MC 里没有更小的组）</text>
+<text x="350" y="290"><tspan font-weight="700">PKG</tspan> = 整个 die</text>
+<text x="620" y="246"><tspan font-weight="700">MC</tspan> = 4 核（共享 L3 那组）</text>
+<text x="620" y="268"><tspan font-weight="700">CLS</tspan>：没有（L2 私有）</text>
+<text x="620" y="290"><tspan font-weight="700">PKG</tspan> = 整个 die</text>
+</g>
+<text x="440" y="318" text-anchor="middle" font-size="13" class="t2">芯片 B 和服务器芯片的 L2 都是"4 核共享"，但芯片 B 的 L2 下面没有更大的 cache，</text>
+<text x="440" y="338" text-anchor="middle" font-size="13" class="t2">它本身就是 LLC，所以是 MC，不是 CLS</text>
+
+</svg>
