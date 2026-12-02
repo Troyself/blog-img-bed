@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Periodic balancing and idle balancing">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="300" fill="#fcfcfb"/>
+
+<rect x="16" y="14" width="420" height="272" rx="12" class="boxg"/>
+<text x="32" y="40" font-weight="700">Path 1: periodic balancing (timers)</text>
+<text x="32" y="60" font-size="13" class="t2">Each CPU's tick checks: which level's timer is due?</text>
+<line x1="100" y1="200" x2="420" y2="200" class="edge" marker-end="url(#arr)"/>
+<text x="404" y="222" font-size="12" class="tm">time</text>
+<text x="32" y="124" font-size="13" font-weight="700">MC level</text>
+<text x="32" y="174" font-size="13" font-weight="700">PKG level</text>
+<circle cx="110" cy="120" r="6" class="xs"/><circle cx="150" cy="120" r="6" class="xs"/><circle cx="190" cy="120" r="6" class="xs"/><circle cx="230" cy="120" r="6" class="xs"/>
+<circle cx="270" cy="120" r="6" class="xs"/><circle cx="310" cy="120" r="6" class="xs"/><circle cx="350" cy="120" r="6" class="xs"/><circle cx="390" cy="120" r="6" class="xs"/>
+<circle cx="110" cy="170" r="6" style="fill:#d03b3b"/><circle cx="190" cy="170" r="6" style="fill:#d03b3b"/><circle cx="270" cy="170" r="6" style="fill:#d03b3b"/><circle cx="350" cy="170" r="6" style="fill:#d03b3b"/>
+<text x="250" y="96" text-anchor="middle" font-size="12" class="t2">short interval (small span, cheap moves)</text>
+<text x="250" y="150" text-anchor="middle" font-size="12" class="t2">long interval (large span, costly moves)</text>
+<text x="32" y="250" font-size="12" class="t2">The levels are <tspan font-weight="700" style="fill:#0b0b0b">independent</tspan>: when PKG is due, PKG runs,</text>
+<text x="32" y="270" font-size="12" class="t2">whether or not MC is balanced</text>
+<rect x="452" y="14" width="412" height="272" rx="12" class="boxg"/>
+<text x="468" y="40" font-weight="700">Path 2: just went idle (look for work)</text>
+<text x="468" y="60" font-size="13" class="t2">An idle CPU immediately pulls work from elsewhere</text>
+<rect x="490" y="78" width="200" height="34" rx="8" class="box"/><text x="590" y="100" text-anchor="middle" font-size="13">cpu3 is idle</text>
+<line x1="590" y1="112" x2="590" y2="132" class="edge" marker-end="url(#arr)"/>
+<rect x="490" y="134" width="200" height="34" rx="8" class="x"/><text x="590" y="156" text-anchor="middle" font-size="13">pull within MC {0-3}</text>
+<line x1="690" y1="151" x2="730" y2="151" class="edge" marker-end="url(#arr)"/>
+<text x="736" y="148" font-size="12" style="fill:#0ca30c" font-weight="700">got one → stop</text>
+<line x1="590" y1="168" x2="590" y2="188" class="edge" marker-end="url(#arr)"/>
+<text x="598" y="184" font-size="11" class="tm">none</text>
+<rect x="490" y="190" width="200" height="34" rx="8" class="box" style="stroke:#d03b3b;stroke-width:1.5"/><text x="590" y="212" text-anchor="middle" font-size="13">then pull within PKG {0-7}</text>
+<line x1="690" y1="207" x2="730" y2="207" class="edge" marker-end="url(#arr)"/>
+<text x="736" y="204" font-size="12" style="fill:#0ca30c" font-weight="700">got one → stop</text>
+<text x="468" y="252" font-size="12" class="t2">It also stops when the expected idle time is too short</text>
+<text x="468" y="270" font-size="12" class="t2">to be worth balancing at the next level up</text>
+
+</svg>
