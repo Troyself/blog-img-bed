@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-label="capacity 在开机过程中算两次">
+<style>
+text { fill: #0b0b0b; font-family: system-ui, -apple-system, "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+.t2 { fill: #52514e; } .tm { fill: #898781; } .mono { font-family: ui-monospace, Menlo, monospace; }
+.box { fill: #fcfcfb; stroke: #c3c2b7; stroke-width: 1.2; }
+.boxg { fill: #f0efec; stroke: #c3c2b7; stroke-width: 1; }
+.x { fill: #dbe7f7; stroke: #2a78d6; stroke-width: 1.5; } .r { fill: #fbe2d8; stroke: #eb6834; stroke-width: 1.5; }
+.a { fill: #d6f0e6; stroke: #1baf7a; stroke-width: 1.5; } .ax { fill: #e2def7; stroke: #6250d6; stroke-width: 1.5; }
+.xs { fill: #2a78d6; } .rs { fill: #eb6834; } .as { fill: #1baf7a; } .axs { fill: #6250d6; }
+.edge { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.edgem { stroke: #898781; stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.dash1 { fill: none; stroke: #2a78d6; stroke-width: 2; stroke-dasharray: 7 4; }
+.arrowfill { fill: #52514e; }
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker></defs>
+<rect width="880" height="360" fill="#fcfcfb"/>
+
+<line x1="40" y1="60" x2="850" y2="60" class="edge" marker-end="url(#arr)"/>
+<text x="840" y="48" text-anchor="end" font-size="12" class="tm">开机时间 →</text>
+<circle cx="150" cy="60" r="7" class="xs"/><circle cx="560" cy="60" r="7" style="fill:#d03b3b"/>
+<rect x="20" y="86" width="370" height="190" rx="12" class="box"/>
+<text x="36" y="112" font-weight="700">第 ① 次：解析 DT 时（很早）</text>
+<text x="36" y="138" font-size="13" class="t2">cpufreq 还没加载，频率用临时值：</text>
+<text x="36" y="164" font-size="13">· 写了 clocks → 当时的时钟频率</text>
+<text x="36" y="188" font-size="13">· 没写 clocks → 按 1 算（不看频率）</text>
+<text x="36" y="216" font-size="13" class="t2">→ 先算出一版 capacity（临时）</text>
+<rect x="420" y="86" width="440" height="190" rx="12" class="box" style="stroke:#d03b3b;stroke-width:2"/>
+<text x="436" y="112" font-weight="700">第 ② 次：cpufreq 建好 policy 之后</text>
+<text x="436" y="136" font-size="12" class="tm">policy = 一起调频的一组 CPU + 它们的频率表</text>
+<text x="436" y="154" font-size="12" class="tm">（通常一个簇一个 policy）</text>
+<text x="436" y="180" font-size="13" class="t2">每建一个 policy：频率 = 它的最高频率，</text>
+<text x="436" y="200" font-size="13" class="t2">并把它管的 CPU 从"待访问名单"里划掉</text>
+<text x="436" y="228" font-size="13"><tspan font-weight="700" style="fill:#0ca30c">名单清空</tspan>（每个 CPU 都有 policy）→ 重算</text>
+<text x="436" y="254" font-size="13"><tspan font-weight="700" style="fill:#d03b3b">名单清不空</tspan>（有 CPU 没 policy）→ 不重算</text>
+<path d="M640,276 C640,330 205,330 205,280" class="edge" style="stroke:#d03b3b" marker-end="url(#arr)"/>
+<text x="420" y="344" text-anchor="middle" font-size="13" style="fill:#d03b3b" font-weight="700">一直停在第 ① 次的临时值</text>
+
+</svg>
